@@ -1,0 +1,15 @@
+{
+  "name": "ui5-onboarding-app",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ui5 serve"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.0.0",
+    "fiori-tools-proxy": "^1"
+  },
+  "dependencies": {
+  "express": "^4",
+  "@cap-js/sqlite": "^1"
+}
+}

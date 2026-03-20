@@ -1,0 +1,104 @@
+<mvc:View
+  controllerName="onboarding.app.controller.Step2Contact"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  displayBlock="true">
+
+  <Page
+    id="pageStep2"
+    title="{i18n>appTitle}"
+    showNavButton="true"
+    navButtonPress="onNavBack">
+
+    <content>
+
+      <Bar class="sapUiSmallMarginBottom">
+        <contentLeft>
+          <Title text="{i18n>step2Title}" level="H4" />
+        </contentLeft>
+        <contentRight>
+          <Text text="{i18n>step2Of4}" />
+        </contentRight>
+      </Bar>
+
+      <MessageStrip
+        text="{i18n>step2Hint}"
+        type="Information"
+        showIcon="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom" />
+
+      <f:SimpleForm
+        id="formStep2"
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+        columnsXL="2" columnsL="2" columnsM="1"
+        class="sapUiSmallMarginBeginEnd">
+        <f:content>
+
+          <Label text="{i18n>email}" required="true" />
+          <Input
+            id="inputEmail"
+            value="{form>/email}"
+            type="Email"
+            placeholder="{i18n>emailPH}"
+            valueLiveUpdate="true"
+            liveChange="onEmailChange" />
+
+          <Label text="{i18n>phone}" />
+          <Input
+            id="inputPhone"
+            value="{form>/phone}"
+            type="Tel"
+            placeholder="{i18n>phonePH}" />
+
+          <Label text="{i18n>addressLine1}" />
+          <Input
+            id="inputAddress"
+            value="{form>/addressLine1}"
+            placeholder="{i18n>addressPH}" />
+
+          <Label text="{i18n>city}" />
+          <Input
+            id="inputCity"
+            value="{form>/city}"
+            placeholder="{i18n>cityPH}" />
+
+          <Label text="{i18n>state}" />
+          <Input
+            id="inputState"
+            value="{form>/state}"
+            placeholder="{i18n>statePH}" />
+
+          <Label text="{i18n>pinCode}" />
+          <Input
+            id="inputPin"
+            value="{form>/pinCode}"
+            placeholder="{i18n>pinPH}"
+            maxLength="10" />
+
+        </f:content>
+      </f:SimpleForm>
+
+    </content>
+
+    <footer>
+      <OverflowToolbar>
+        <Button
+          text="{i18n>btnBack}"
+          icon="sap-icon://arrow-left"
+          press="onNavBack" />
+        <ToolbarSpacer />
+        <Button
+          id="btnNext2"
+          text="{i18n>btnNext}"
+          type="Emphasized"
+          icon="sap-icon://arrow-right"
+          iconFirst="false"
+          press="onNext" />
+      </OverflowToolbar>
+    </footer>
+
+  </Page>
+</mvc:View>

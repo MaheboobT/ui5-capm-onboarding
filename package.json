@@ -1,0 +1,17 @@
+{
+  "name": "ui5-capm-onboarding",
+  "version": "1.0.0",
+  "description": "SAP UI5 + CAP Employee Onboarding — Proper MVC",
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "deploy": "cds deploy --to sqlite:db/onboarding.db"
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "^2.2.0",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^7"
+  }
+}

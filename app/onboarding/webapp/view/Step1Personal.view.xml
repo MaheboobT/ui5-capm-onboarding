@@ -1,0 +1,99 @@
+<mvc:View
+  controllerName="onboarding.app.controller.Step1Personal"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="pageStep1"
+    title="{i18n>appTitle}"
+    showNavButton="false">
+
+    <content>
+
+      <!-- Step Progress Banner -->
+      <Bar class="sapUiSmallMarginBottom">
+        <contentLeft>
+          <Title text="{i18n>step1Title}" level="H4" />
+        </contentLeft>
+        <contentRight>
+          <Text text="{i18n>step1Of4}" />
+        </contentRight>
+      </Bar>
+
+      <MessageStrip
+        text="{i18n>step1Hint}"
+        type="Information"
+        showIcon="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom" />
+
+      <f:SimpleForm
+        id="formStep1"
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+        columnsXL="2" columnsL="2" columnsM="1"
+        class="sapUiSmallMarginBeginEnd">
+        <f:content>
+
+          <Label text="{i18n>firstName}" required="true" />
+          <Input
+            id="inputFirstName"
+            value="{form>/firstName}"
+            placeholder="{i18n>firstNamePH}"
+            valueLiveUpdate="true" />
+
+          <Label text="{i18n>lastName}" required="true" />
+          <Input
+            id="inputLastName"
+            value="{form>/lastName}"
+            placeholder="{i18n>lastNamePH}"
+            valueLiveUpdate="true" />
+
+          <Label text="{i18n>dateOfBirth}" />
+          <DatePicker
+            id="dpDOB"
+            value="{form>/dateOfBirth}"
+            displayFormat="dd MMM yyyy"
+            valueFormat="yyyy-MM-dd"
+            placeholder="{i18n>dobPH}" />
+
+          <Label text="{i18n>gender}" />
+          <Select id="selGender" selectedKey="{form>/gender}">
+            <items>
+              <core:Item key=""                  text="-- Select --" />
+              <core:Item key="Male"              text="Male" />
+              <core:Item key="Female"            text="Female" />
+              <core:Item key="Other"             text="Other" />
+              <core:Item key="Prefer not to say" text="Prefer not to say" />
+            </items>
+          </Select>
+
+          <Label text="{i18n>nationality}" />
+          <Input
+            id="inputNationality"
+            value="{form>/nationality}"
+            placeholder="{i18n>nationalityPH}" />
+
+        </f:content>
+      </f:SimpleForm>
+
+    </content>
+
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer />
+        <Button
+          id="btnNext1"
+          text="{i18n>btnNext}"
+          type="Emphasized"
+          icon="sap-icon://arrow-right"
+          iconFirst="false"
+          press="onNext" />
+      </OverflowToolbar>
+    </footer>
+
+  </Page>
+</mvc:View>

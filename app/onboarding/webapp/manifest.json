@@ -1,0 +1,74 @@
+{
+  "_version": "1.58.0",
+
+  "sap.app": {
+    "id": "onboarding.app",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+
+  "sap.ui5": {
+
+    "rootView": {
+      "viewName": "onboarding.app.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+
+    "contentDensities": { "compact": true, "cozy": true },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "onboarding.app.i18n.i18n" }
+      },
+      "form": {
+        "type": "sap.ui.model.json.JSONModel"
+      },
+      "device": {
+        "type": "sap.ui.model.json.JSONModel"
+      }
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "onboarding.app.view",
+        "controlId": "idAppControl",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        { "name": "RouteStep1", "pattern": "",      "target": ["TargetStep1"] },
+        { "name": "RouteStep2", "pattern": "step2", "target": ["TargetStep2"] },
+        { "name": "RouteStep3", "pattern": "step3", "target": ["TargetStep3"] },
+        { "name": "RouteStep4", "pattern": "step4", "target": ["TargetStep4"] }
+      ],
+      "targets": {
+        "TargetStep1": { "viewType": "XML", "viewLevel": 1, "viewName": "Step1Personal" },
+        "TargetStep2": { "viewType": "XML", "viewLevel": 2, "viewName": "Step2Contact" },
+        "TargetStep3": { "viewType": "XML", "viewLevel": 3, "viewName": "Step3Employment" },
+        "TargetStep4": { "viewType": "XML", "viewLevel": 4, "viewName": "Step4Review" }
+      }
+    }
+  }
+}

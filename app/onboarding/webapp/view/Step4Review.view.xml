@@ -1,0 +1,219 @@
+<mvc:View
+  controllerName="onboarding.app.controller.Step4Review"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="pageStep4"
+    title="{i18n>appTitle}"
+    showNavButton="true"
+    navButtonPress="onNavBack">
+
+    <content>
+
+      <Bar class="sapUiSmallMarginBottom">
+        <contentLeft>
+          <Title text="{i18n>step4Title}" level="H4" />
+        </contentLeft>
+        <contentRight>
+          <Text text="{i18n>step4Of4}" />
+        </contentRight>
+      </Bar>
+
+      <MessageStrip
+        text="{i18n>step4Hint}"
+        type="Success"
+        showIcon="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom" />
+
+      <!-- ═══ Review Panel 1 : Personal ═════════════════════════════════ -->
+      <Panel
+        id="panelPersonal"
+        headerText="{i18n>step1Title}"
+        expandable="true"
+        expanded="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{i18n>step1Title}" level="H5" />
+            <ToolbarSpacer />
+            <Button
+              icon="sap-icon://edit"
+              type="Transparent"
+              tooltip="{i18n>tooltipEdit}"
+              press="onEditStep1" />
+          </Toolbar>
+        </headerToolbar>
+
+        <f:SimpleForm
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+          columnsXL="2" columnsL="2" columnsM="1">
+          <f:content>
+            <Label text="{i18n>firstName}" />   <Text text="{form>/firstName}" />
+            <Label text="{i18n>lastName}" />    <Text text="{form>/lastName}" />
+            <Label text="{i18n>dateOfBirth}" /> <Text text="{form>/dateOfBirth}" />
+            <Label text="{i18n>gender}" />      <Text text="{form>/gender}" />
+            <Label text="{i18n>nationality}" /> <Text text="{form>/nationality}" />
+          </f:content>
+        </f:SimpleForm>
+      </Panel>
+
+      <!-- ═══ Review Panel 2 : Contact ══════════════════════════════════ -->
+      <Panel
+        id="panelContact"
+        headerText="{i18n>step2Title}"
+        expandable="true"
+        expanded="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{i18n>step2Title}" level="H5" />
+            <ToolbarSpacer />
+            <Button
+              icon="sap-icon://edit"
+              type="Transparent"
+              tooltip="{i18n>tooltipEdit}"
+              press="onEditStep2" />
+          </Toolbar>
+        </headerToolbar>
+
+        <f:SimpleForm
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+          columnsXL="2" columnsL="2" columnsM="1">
+          <f:content>
+            <Label text="{i18n>email}" />        <Text text="{form>/email}" />
+            <Label text="{i18n>phone}" />        <Text text="{form>/phone}" />
+            <Label text="{i18n>addressLine1}" /> <Text text="{form>/addressLine1}" />
+            <Label text="{i18n>city}" />         <Text text="{form>/city}" />
+            <Label text="{i18n>state}" />        <Text text="{form>/state}" />
+            <Label text="{i18n>pinCode}" />      <Text text="{form>/pinCode}" />
+          </f:content>
+        </f:SimpleForm>
+      </Panel>
+
+      <!-- ═══ Review Panel 3 : Employment ═══════════════════════════════ -->
+      <Panel
+        id="panelEmployment"
+        headerText="{i18n>step3Title}"
+        expandable="true"
+        expanded="true"
+        class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom">
+
+        <headerToolbar>
+          <Toolbar>
+            <Title text="{i18n>step3Title}" level="H5" />
+            <ToolbarSpacer />
+            <Button
+              icon="sap-icon://edit"
+              type="Transparent"
+              tooltip="{i18n>tooltipEdit}"
+              press="onEditStep3" />
+          </Toolbar>
+        </headerToolbar>
+
+        <f:SimpleForm
+          layout="ResponsiveGridLayout"
+          labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+          columnsXL="2" columnsL="2" columnsM="1">
+          <f:content>
+            <Label text="{i18n>department}" />     <Text text="{form>/department}" />
+            <Label text="{i18n>jobRole}" />        <Text text="{form>/jobRole}" />
+            <Label text="{i18n>startDate}" />      <Text text="{form>/startDate}" />
+            <Label text="{i18n>employmentType}" /> <Text text="{form>/employmentType}" />
+            <Label text="{i18n>reportingMgr}" />   <Text text="{form>/reportingMgr}" />
+          </f:content>
+        </f:SimpleForm>
+      </Panel>
+
+      <!-- ═══ Declaration + Submit ════════════════════════════════════ -->
+      <VBox
+        class="sapUiMediumMarginBeginEnd sapUiMediumMarginTop sapUiLargeMarginBottom">
+
+        <CheckBox
+          id="chkDeclaration"
+          text="{i18n>declaration}"
+          select="onDeclarationChange" />
+
+        <HBox justifyContent="End" class="sapUiSmallMarginTop">
+          <Button
+            id="btnSubmit"
+            text="{i18n>btnSubmit}"
+            type="Emphasized"
+            icon="sap-icon://paper-plane"
+            iconFirst="false"
+            enabled="false"
+            press="onSubmit"
+            width="16rem" />
+        </HBox>
+
+      </VBox>
+
+    </content>
+
+    <footer>
+      <OverflowToolbar>
+        <Button
+          text="{i18n>btnBack}"
+          icon="sap-icon://arrow-left"
+          press="onNavBack" />
+        <ToolbarSpacer />
+        <Button
+          id="btnFooterSubmit"
+          text="{i18n>btnSubmit}"
+          type="Emphasized"
+          icon="sap-icon://paper-plane"
+          iconFirst="false"
+          enabled="false"
+          press="onSubmit" />
+      </OverflowToolbar>
+    </footer>
+
+    <!-- ═══ Success Dialog ════════════════════════════════════════════ -->
+    <dependents>
+      <Dialog
+        id="successDialog"
+        type="Message"
+        title="{i18n>successTitle}"
+        state="Success"
+        contentWidth="24rem">
+        <content>
+          <VBox alignItems="Center" class="sapUiMediumMargin">
+            <core:Icon
+              src="sap-icon://sys-enter-2"
+              size="4rem"
+              color="Positive"
+              class="sapUiSmallMarginBottom" />
+            <Title
+              text="{i18n>successHeading}"
+              level="H3"
+              class="sapUiSmallMarginBottom" />
+            <Text
+              text="{i18n>successMessage}"
+              wrapping="true"
+              textAlign="Center" />
+            <ObjectStatus
+              id="refStatus"
+              title="{i18n>refIdLabel}"
+              text=""
+              state="Information"
+              class="sapUiSmallMarginTop" />
+          </VBox>
+        </content>
+        <beginButton>
+          <Button
+            text="{i18n>btnNewApplication}"
+            type="Emphasized"
+            press="onNewApplication" />
+        </beginButton>
+      </Dialog>
+    </dependents>
+
+  </Page>
+</mvc:View>

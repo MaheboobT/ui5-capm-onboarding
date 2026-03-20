@@ -1,0 +1,235 @@
+{
+  "namespace": "com.onboarding",
+  "definitions": {
+    "com.onboarding.Applicants": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "firstName": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "lastName": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "dateOfBirth": {
+          "type": "cds.Date"
+        },
+        "gender": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "nationality": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "email": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "phone": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "addressLine1": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "city": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "state": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "pinCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "department": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "jobRole": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "startDate": {
+          "type": "cds.Date"
+        },
+        "employmentType": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "reportingMgr": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 20,
+          "default": {
+            "val": "Submitted"
+          }
+        },
+        "submittedAt": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "OnboardingService": {
+      "@source": "onboarding-service.cds",
+      "kind": "service"
+    },
+    "OnboardingService.Applicants": {
+      "kind": "entity",
+      "@Capabilities.Insertable": true,
+      "@Capabilities.Updatable": true,
+      "@Capabilities.Deletable": false,
+      "projection": {
+        "from": {
+          "ref": [
+            "com.onboarding.Applicants"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "firstName": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "lastName": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "dateOfBirth": {
+          "type": "cds.Date"
+        },
+        "gender": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "nationality": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "email": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "phone": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "addressLine1": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "city": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "state": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "pinCode": {
+          "type": "cds.String",
+          "length": 10
+        },
+        "department": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "jobRole": {
+          "type": "cds.String",
+          "length": 50
+        },
+        "startDate": {
+          "type": "cds.Date"
+        },
+        "employmentType": {
+          "type": "cds.String",
+          "length": 20
+        },
+        "reportingMgr": {
+          "type": "cds.String",
+          "length": 100
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 20,
+          "default": {
+            "val": "Submitted"
+          }
+        },
+        "submittedAt": {
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.8.0",
+    "compilerCsnFlavor": "inferred",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}
